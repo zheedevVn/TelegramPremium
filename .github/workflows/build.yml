@@ -73,7 +73,6 @@ jobs:
         run: |
           set -euo pipefail
           xcrun simctl delete all || true
-          xcrun simctl runtime delete all || true
           sudo rm -rf /Library/Developer/CoreSimulator/Caches || true
           df -h .
 
