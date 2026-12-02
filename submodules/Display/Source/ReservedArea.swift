@@ -168,9 +168,7 @@ func activeOcclusionFrames(in view: UIView) -> [CGRect] {
     // Catalyst: UIView.reservedRegions(kind:) (iOS 27.1) is absent from the Catalyst SDK and a Mac has no status corner.
     return []
     #else
-    if #available(iOS 27.1, *) {
-        return view.reservedRegions(kind: .occlusion).filter(\.isActive).map(\.frame)
-    }
+    // MARK: Regram — UIView.reservedRegions(kind:) requires iOS 27.1 SDK (Xcode 27.1), unavailable on Xcode 26.6 runners.
     return []
     #endif
 }
