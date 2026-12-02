@@ -64,7 +64,7 @@ def package(ipa, symbols, destination, build_number, configuration, report_path)
     version = json.loads((root / 'versions.json').read_text())['app']
     if config['telegram_bundle_id'] != 'app.swiftgram.ios':
         raise RuntimeError('Only the original Swiftgram installation identity is supported')
-    filename = f'Reza-{version}-b{build_number}.ipa'
+    filename = f'TelegramPremium-{version}-b{build_number}.ipa'
     final = destination / filename
     if final.exists():
         raise RuntimeError('Refusing to replace an existing reference IPA')
