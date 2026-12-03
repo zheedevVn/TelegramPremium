@@ -151,9 +151,10 @@ public struct PresentationResourcesSettings {
     // MARK: Regram — use the same thumbnail as the app icon picker, preserving its colors.
     private static let rezaAppIconCache = NSCache<NSString, UIImage>()
     public static func rezaProIcon(imageName: String, dark: Bool) -> UIImage? {
-        let key = "\(imageName).\(dark ? "dark" : "light")" as NSString
+        let key = "RGTelegramPreview.\(dark ? "dark" : "light")" as NSString
         if let image = rezaAppIconCache.object(forKey: key) { return image }
-        guard let image = renderRezaSettingsArtwork(name: imageName, dark: dark) ?? renderRezaSettingsArtwork(name: "RezaPro", dark: dark) else { return nil }
+        // MARK: Regram — always show Telegram icon for TelegramPremium Pro entry.
+        guard let image = renderRezaSettingsArtwork(name: "RGTelegramPreview", dark: dark) ?? renderRezaSettingsArtwork(name: "RezaPro", dark: dark) else { return nil }
         rezaAppIconCache.setObject(image, forKey: key)
         return image
     }
