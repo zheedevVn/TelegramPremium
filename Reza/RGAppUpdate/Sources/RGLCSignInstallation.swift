@@ -38,7 +38,7 @@ public struct RGLCSignNode: Equatable, Identifiable {
     public static func manifestRequest(packageURL: URL, bundleId: String, build: String) throws -> Data {
         // The node receives metadata only. The IPA is served exclusively on this device's loopback interface.
         guard packageURL.scheme == "http", packageURL.host == "127.0.0.1", packageURL.port != nil, packageURL.user == nil, packageURL.password == nil else { throw RGUpdateError.invalidManifest }
-        return try JSONSerialization.data(withJSONObject: ["bundle_id": bundleId, "version": build, "title": "Reza", "ipa_url": packageURL.absoluteString])
+        return try JSONSerialization.data(withJSONObject: ["bundle_id": bundleId, "version": build, "title": "TelegramPremium", "ipa_url": packageURL.absoluteString])
     }
 
     public static func installationURL(manifest: URL) throws -> URL {

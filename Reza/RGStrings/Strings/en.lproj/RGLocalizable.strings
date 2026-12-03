@@ -221,10 +221,10 @@ Matching is case-insensitive.";
 "PayWall.AppIcons.Title" = "Unique App Icons and Badges";
 "PayWall.AppIcons.Notice" = "Customize TelegramPremium look on your home screen and screenshots.";
 
-"PayWall.About.Title" = "About TelegramPremium Pro — Zhee Dev Edition";
-"PayWall.About.Notice" = "TelegramPremium (Regram iOS) — Phiên bản Telegram iOS tùy biến bởi Zhee Dev (Hồ Đức Minh).\n\nTích hợp đầy đủ tính năng nâng cao: chống thu hồi, lưu media & chụp màn hình vùng riêng tư, tải Story gốc, ẩn Similar Channels & quảng cáo, Auto-Reply cục bộ, dịch & tóm tắt AI/LLM, và cập nhật IPA trực tiếp.\n\nGitHub: https://github.com/zheedevVn | Web: https://mmovn.space\nTelegram: https://t.me/zheevipv1 | Zalo: https://zalo.me/0944921186";
+"PayWall.About.Title" = "About TelegramPremium Pro — zheedevVn";
+"PayWall.About.Notice" = "TelegramPremium — Phiên bản Telegram iOS tùy biến bởi zheedevVn.\n\nTích hợp đầy đủ tính năng nâng cao: chống thu hồi, lưu media & chụp màn hình vùng riêng tư, tải Story gốc, ẩn Similar Channels & quảng cáo, Auto-Reply cục bộ, dịch & tóm tắt AI/LLM, và cập nhật IPA trực tiếp.\n\nGitHub: https://github.com/zheedevVn/TelegramPremium | Web: https://mmovn.space\nTelegram: https://t.me/zheevipv1";
 /* DO NOT TRANSLATE */
-"PayWall.About.Signature" = "Zhee Dev (@zheevipv1)";
+"PayWall.About.Signature" = "zheedevVn";
 /* DO NOT TRANSLATE */
 "PayWall.About.SignatureURL" = "https://t.me/zheevipv1";
 

@@ -628,7 +628,7 @@ public class RGSimpleSettings {
         Keys.translationLLMUseContext.rawValue: false,
         Keys.translationLLMTemperatureTenths.rawValue: Int32(2),
         Keys.translationBackend.rawValue: TranslationBackend.default.rawValue,
-        Keys.screenshotBadgeEnabled.rawValue: true,
+        Keys.screenshotBadgeEnabled.rawValue: false,
         Keys.customAppBadge.rawValue: RGAppBadgeNames.defaultName,
         Keys.canUseNY.rawValue: false,
         Keys.nyStyle.rawValue: NYStyle.default.rawValue,
