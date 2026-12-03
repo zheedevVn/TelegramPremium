@@ -243,6 +243,7 @@ func rgAccountTokenController(context: AccountContext) -> ViewController {
                         }
                     }
                     let newId = transaction.createRecord([
+                        .environment(AccountEnvironmentAttribute(environment: .production)),
                         .sortOrder(AccountSortOrderAttribute(order: maxOrder + 1)),
                         .backupData(AccountBackupDataAttribute(data: backupData))
                     ])
