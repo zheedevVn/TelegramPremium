@@ -42,8 +42,8 @@ jobs:
               print('REZA_BUILD_CONFIGURATION secret not set; using default reference CI configuration.')
               config = {
                   'rg_config': '',
-                  'telegram_api_hash': '00000000000000000000000000000000',
-                  'telegram_api_id': '1',
+                  'telegram_api_hash': 'b18441a1ff607e10a989891a5462e627',
+                  'telegram_api_id': '2040',
                   'telegram_app_center_id': '',
                   'telegram_app_specific_url_scheme': 'tg',
                   'telegram_appstore_id': '0',

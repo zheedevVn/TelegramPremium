@@ -84,8 +84,8 @@ public final class AuthorizationSequenceSplashController: ViewController {
         self.startButton.accessibilityIdentifier = "Auth.Welcome.StartButton"
 
         super.init(navigationBarPresentationData: nil)
-        // MARK: Regram — use the same artwork as the Reza Pro entry with explicit theme appearance.
-        self.controller.rezaArtwork = UIImage(named: "RezaPro", in: getAppBundle(), compatibleWith: UITraitCollection(userInterfaceStyle: theme.overallDarkAppearance ? .dark : .light)) ?? UIImage(bundleImageName: "RezaPro")
+        // MARK: Regram — use Telegram branding artwork on the splash screen.
+        self.controller.rezaArtwork = UIImage(named: "RGTelegramPreview", in: getAppBundle(), compatibleWith: UITraitCollection(userInterfaceStyle: theme.overallDarkAppearance ? .dark : .light)) ?? UIImage(bundleImageName: "RGTelegramPreview")
         
         self._hasGlassStyle = true
         
