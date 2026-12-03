@@ -73,6 +73,8 @@ private func errorDescription(_ error: Error) -> String {
     return "\(error.domain) \(error.code): \(error.localizedDescription)"
 }
 
+// MARK: Regram — CTCellularPlanStatus requires iOS 27.0 SDK (Xcode 27.1), unavailable on Xcode 26.6 runners.
+#if false
 @available(iOS 27.0, *)
 private func authorizationName(_ value: CTCellularPlanStatusAuthorization) -> String {
     switch value {
@@ -250,8 +252,17 @@ private func presentSimPlanOtherNumberInput(context: AccountContext, present: @e
     }
     present(controller)
 }
+#endif
 
 func presentSimPlanStatusCheck(context: AccountContext, present: @escaping (ViewController) -> Void) {
+    present(AlertScreen(context: context, content: [
+        AnyComponentWithIdentity(id: "title", component: AnyComponent(AlertTitleComponent(title: "SIM Plan Check"))),
+        AnyComponentWithIdentity(id: "text", component: AnyComponent(AlertTextComponent(content: .plain("Needs iOS 27 SDK. This iPhone runs iOS \(UIDevice.current.systemVersion)."))))
+    ], actions: [.init(title: "OK", type: .default)]))
+}
+
+#if false
+private func presentSimPlanStatusCheck_unused(context: AccountContext, present: @escaping (ViewController) -> Void) {
     guard #available(iOS 27.0, *) else {
         present(AlertScreen(context: context, content: [
             AnyComponentWithIdentity(id: "title", component: AnyComponent(AlertTitleComponent(title: "SIM Plan Check"))),
@@ -289,3 +300,4 @@ func presentSimPlanStatusCheck(context: AccountContext, present: @escaping (View
         ))
     })
 }
+#endif
