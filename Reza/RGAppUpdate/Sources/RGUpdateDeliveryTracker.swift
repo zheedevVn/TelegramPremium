@@ -6,6 +6,10 @@ struct RGUpdateDeliveryTracker {
     private(set) var isComplete = false
     private var ranges: [Range<UInt64>] = []
 
+    init(size: UInt64) {
+        self.size = size
+    }
+
     mutating func record(_ range: Range<UInt64>) -> Bool {
         guard !isComplete, !range.isEmpty, range.upperBound <= size else { return false }
         var merged = range
