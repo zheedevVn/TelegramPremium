@@ -76,6 +76,7 @@ private enum RGProDisclosureLink: String {
     case summarySettings
     case privacySettings
     case bookmarks
+    case accountToken
 
     case antiFeatures
     case ghostMode
@@ -192,6 +193,7 @@ private func RGProControllerEntries(presentationData: PresentationData, page: RG
     entries.append(.disclosure(id: id.count, section: .appearance, link: .appIcons, text: presentationData.strings.Appearance_AppIcon))
     entries.append(.disclosure(id: id.count, section: .appearance, link: .appBages, text: "AppBadge.Title".i18n(lang)))
     entries.append(.disclosure(id: id.count, section: .footer, link: .backup, text: "Backup.Title".i18n(lang)))
+    entries.append(.disclosure(id: id.count, section: .footer, link: .accountToken, text: "AccountToken.Title".i18n(lang)))
     entries.append(.disclosure(id: id.count, section: .network, link: .diagnostics, text: "Diagnostics.Title".i18n(lang)))
 
     entries.append(.action(id: id.count, section: .footer, actionType: .eraseAllData, text: "EraseData.Title".i18n(lang), kind: .destructive))
@@ -410,6 +412,7 @@ public func rgProController(context: AccountContext, initialSearchQuery: String?
             case .fonts:
                 pushControllerImpl?(rgFontSettingsController(context: context))
             case .backup: pushControllerImpl?(rgSettingsBackupController(context: context))
+            case .accountToken: pushControllerImpl?(rgAccountTokenController(context: context))
             case .chatPreferences: pushControllerImpl?(rgChatPreferencesController(context: context))
             case .localAutoReply: pushControllerImpl?(rgLocalAutoReplyController(context: context))
             case .revokedMessages: pushControllerImpl?(rgRevokedMessagesController(context: context))
@@ -485,6 +488,7 @@ public func rgProController(context: AccountContext, initialSearchQuery: String?
         case .networkPolicy: return RGSettingsIcons.network
         case .diagnostics: return RGSettingsIcons.diagnostics
         case .backup: return RGSettingsIcons.backup
+        case .accountToken: return RGSettingsIcons.backup
         case .localGifts: return RGSettingsIcons.localGifts
         case .appUpdate: return RGSettingsIcons.update
         default: return nil

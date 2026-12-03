@@ -1483,3 +1483,25 @@ Matching is case-insensitive.";
 "AdSamples.AutomaticSection" = "Automatic Ad Filtering";
 
 "AdSamples.EntryNotice" = "Recognize channel and group ads on this device while keeping normal content. Review filtered records and correct mistakes. Keyword rules below work independently.";
+
+// MARK: Account Token Export & Import — TelegramPremium (zheedevVn)
+"AccountToken.Title" = "Account Token (Export / Import)";
+"AccountToken.ExportHeader" = "EXPORT CURRENT SESSION TOKEN";
+"AccountToken.ExportNotice" = "Exports the current account's session token (auth keys and DC info) to a JSON file. Keep this file private — anyone with it can access this account.";
+"AccountToken.CurrentAccountId" = "Current Account ID";
+"AccountToken.ExportButton" = "Export Token File";
+"AccountToken.CopyButton" = "Copy Token (JSON)";
+"AccountToken.Copied" = "Account token copied to clipboard";
+"AccountToken.ImportHeader" = "ADD ANOTHER ACCOUNT FROM TOKEN FILE";
+"AccountToken.ImportNotice" = "Import an exported token JSON file to add and log in to another account directly without SMS verification. This adds an additional account alongside your current one.";
+"AccountToken.ImportButton" = "Import Token File";
+"AccountToken.PreviewHeader" = "TOKEN PREVIEW";
+"AccountToken.AccountId" = "Account ID";
+"AccountToken.Datacenter" = "Master Datacenter";
+"AccountToken.LoginButton" = "Add & Log In Account";
+"AccountToken.CancelButton" = "Cancel";
+"AccountToken.ImportSuccess" = "Token imported and new account added!";
+"AccountToken.ErrorTitle" = "Account Token Error";
+"AccountToken.UnavailableError" = "Unable to read the current account session token.";
+"AccountToken.InvalidFileError" = "Invalid or corrupted token file. Please choose a valid TelegramPremium token JSON file.";
+"AccountToken.DuplicateError" = "This token belongs to the currently active account.";

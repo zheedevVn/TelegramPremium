@@ -1315,3 +1315,25 @@
 "AdSamples.ModelDisabled" = "Tắt";
 "AdSamples.AutomaticSection" = "Tự động Ad Bộ lọcing";
 "AdSamples.EntryNotice" = "Recognize channel and group ads on thiết bị này while keeping normal content. Review filtered records and correct mistakes. Từ khóa rules below work independently.";
+
+// MARK: Account Token Export & Import — TelegramPremium (zheedevVn)
+"AccountToken.Title" = "Token tài khoản (Trích xuất / Nhập)";
+"AccountToken.ExportHeader" = "TRÍCH XUẤT TOKEN TÀI KHOẢN HIỆN TẠI";
+"AccountToken.ExportNotice" = "Xuất token phiên đăng nhập (auth keys & DC) của tài khoản hiện tại ra tệp JSON. Hãy bảo mật tệp này — bất kỳ ai có tệp đều có thể truy cập tài khoản.";
+"AccountToken.CurrentAccountId" = "ID tài khoản hiện tại";
+"AccountToken.ExportButton" = "Trích xuất file Token";
+"AccountToken.CopyButton" = "Sao chép Token (JSON)";
+"AccountToken.Copied" = "Đã sao chép Token tài khoản vào bộ nhớ tạm";
+"AccountToken.ImportHeader" = "THÊM TÀI KHOẢN KHÁC BẰNG FILE TOKEN";
+"AccountToken.ImportNotice" = "Nhập tệp JSON Token đã trích xuất để thêm và đăng nhập ngay vào một tài khoản khác mà không cần mã SMS. Phương thức này dùng để thêm tài khoản phụ bên cạnh tài khoản hiện tại.";
+"AccountToken.ImportButton" = "Nhập file Token";
+"AccountToken.PreviewHeader" = "XEM TRƯỚC TOKEN";
+"AccountToken.AccountId" = "ID tài khoản";
+"AccountToken.Datacenter" = "Máy chủ chính";
+"AccountToken.LoginButton" = "Thêm & Đăng nhập tài khoản";
+"AccountToken.CancelButton" = "Hủy";
+"AccountToken.ImportSuccess" = "Đã nhập Token và thêm tài khoản mới thành công!";
+"AccountToken.ErrorTitle" = "Lỗi Token tài khoản";
+"AccountToken.UnavailableError" = "Không thể đọc Token phiên đăng nhập của tài khoản hiện tại.";
+"AccountToken.InvalidFileError" = "Tệp Token không hợp lệ hoặc bị hỏng. Vui lòng chọn tệp JSON Token hợp lệ của TelegramPremium.";
+"AccountToken.DuplicateError" = "Token này thuộc về tài khoản đang sử dụng hiện tại.";
