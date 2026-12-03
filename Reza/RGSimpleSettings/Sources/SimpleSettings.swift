@@ -644,7 +644,7 @@ public class RGSimpleSettings {
         Keys.antiAutoDelete.rawValue: false,
         Keys.antiSelfDestruct.rawValue: false,
         Keys.antiScreenshotNotification.rawValue: false,
-        Keys.allowSavingProtectedContent.rawValue: false,
+        Keys.allowSavingProtectedContent.rawValue: true,
         Keys.allowProtectedScreenshots.rawValue: true,
         Keys.allowDownloadingStories.rawValue: false,
         Keys.hideSimilarChannels.rawValue: false,
