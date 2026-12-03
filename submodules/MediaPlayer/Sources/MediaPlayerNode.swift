@@ -375,7 +375,9 @@ public final class MediaPlayerNode: ASDisplayNode {
                 if let strongSelf = self {
                     strongSelf.videoLayer = videoLayer
                     if #available(iOS 13.0, *) {
-                        videoLayer.preventsCapture = captureProtected
+                        // MARK: Regram
+                        let allowCapture = (UserDefaults.standard.object(forKey: "RGAllowProtectedScreenshotsOverride") as? Bool) ?? true
+                        videoLayer.preventsCapture = allowCapture ? false : captureProtected
                     }
                     strongSelf.updateLayout()
                     

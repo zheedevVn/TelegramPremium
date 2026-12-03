@@ -78,6 +78,7 @@ public class RGSimpleSettings {
         self.sharedPreferenceWrappers = Mirror(reflecting: self).children.compactMap { $0.value as? RGPreferenceCache }.filter(\.isSharedPreference)
         migrate()
         preCacheValues()
+        syncProtectedScreenshotsOverride()
     }
     
     private func setDefaultValues() {
@@ -644,7 +645,7 @@ public class RGSimpleSettings {
         Keys.antiSelfDestruct.rawValue: false,
         Keys.antiScreenshotNotification.rawValue: false,
         Keys.allowSavingProtectedContent.rawValue: false,
-        Keys.allowProtectedScreenshots.rawValue: false,
+        Keys.allowProtectedScreenshots.rawValue: true,
         Keys.allowDownloadingStories.rawValue: false,
         Keys.hideSimilarChannels.rawValue: false,
         Keys.autoSplitLongMessages.rawValue: true,
@@ -914,11 +915,23 @@ public class RGSimpleSettings {
     @UserDefault(key: Keys.antiScreenshotNotification.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)
     public var antiScreenshotNotification: Bool
 
+    private func syncProtectedScreenshotsOverride() {
+        UserDefaults.standard.set(self.allowProtectedScreenshots || self.allowSavingProtectedContent, forKey: "RGAllowProtectedScreenshotsOverride")
+    }
+
     @UserDefault(key: Keys.allowSavingProtectedContent.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)
-    public var allowSavingProtectedContent: Bool
+    public var allowSavingProtectedContent: Bool {
+        didSet {
+            self.syncProtectedScreenshotsOverride()
+        }
+    }
 
     @UserDefault(key: Keys.allowProtectedScreenshots.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)
-    public var allowProtectedScreenshots: Bool
+    public var allowProtectedScreenshots: Bool {
+        didSet {
+            self.syncProtectedScreenshotsOverride()
+        }
+    }
 
     @UserDefault(key: Keys.allowDownloadingStories.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)
     public var allowDownloadingStories: Bool
