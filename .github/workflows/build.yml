@@ -83,7 +83,7 @@ jobs:
           xcrun --find metal || true
 
       - name: Restore Bazel output cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: build-input/ci-cache
           key: tp-macos26-arm64-${{ hashFiles('versions.json', 'MODULE.bazel', 'MODULE.bazel.lock', '.bazelrc', 'build-system/patches/*.patch') }}-${{ github.sha }}
@@ -120,6 +120,13 @@ jobs:
               --title "TelegramPremium $TAG" \
               --notes "Automated arm64 IPA build for TelegramPremium ($TAG)."
           fi
+
+      - name: Save Bazel output cache
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: build-input/ci-cache
+          key: tp-macos26-arm64-${{ hashFiles('versions.json', 'MODULE.bazel', 'MODULE.bazel.lock', '.bazelrc', 'build-system/patches/*.patch') }}-${{ github.sha }}
 
       - name: Remove plaintext build inputs
         if: always()

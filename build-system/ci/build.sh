@@ -49,6 +49,7 @@ git -C build-system/bazel-rules/rules_apple apply ../../patches/rules_apple-loca
   --features=dead_strip --objc_enable_binary_stripping --remote_cache_async \
   --jobs=2 --local_resources=memory=4096 --local_resources=cpu=2 \
   --@build_bazel_rules_swift//swift:copt=-num-threads --@build_bazel_rules_swift//swift:copt=2 \
+  --@build_bazel_rules_swift//swift:copt=-Xfrontend --@build_bazel_rules_swift//swift:copt=-disable-sil-ownership-verifier \
   --disk_cache="$PWD/build-input/ci-cache" \
   --//Telegram:disableExtensions=false --//Reza/RGAppGroupIdentifier:sandboxOnly=false \
   --//Reza/RGSimpleSettings:mediaLoadingExperimentDefault=true
