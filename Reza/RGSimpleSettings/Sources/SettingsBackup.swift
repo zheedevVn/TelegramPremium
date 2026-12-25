@@ -174,7 +174,7 @@ public struct RGSettingsBackup: Codable {
         case "tabBarWidthPercent": if case let .integer(v) = value { return v == 0 || (50...100).contains(v) }; return false
         case "groupHiddenSenders", "groupNotificationSenders":
             if case let .strings(v) = value { return RGGroupMemberSelection.isValid(stored: v) }; return false
-        case "contextMenuOrder", "contextMenuDisabledItems", "blockedPeerIds", "messageFilterDisabledPeerIds", "antiRevokePeerIds", "antiRevokeDisabledPeerIds":
+        case "contextMenuOrder", "contextMenuDisabledItems", "blockedPeerIds", "messageFilterDisabledPeerIds", "antiRevokePeerIds", "antiRevokeDisabledPeerIds", "lockedPeerIds":
             if case let .strings(v) = value { return v.count <= 10000 && v.allSatisfy { $0.utf8.count <= 128 } }; return false
         case "outgoingLanguageTranslation", "pinnedMessageNotificationsExceptions", "mentionsAndRepliesNotificationsExceptions":
             if case let .dictionary(v) = value { return v.count <= 10000 && v.allSatisfy { $0.key.utf8.count <= 128 && $0.value.utf8.count <= 128 } }; return false

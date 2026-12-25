@@ -652,8 +652,6 @@ public class RGSimpleSettings {
         Keys.allowDownloadingStories.rawValue: true,
         Keys.hideSimilarChannels.rawValue: true,
         Keys.ghostDontReadMessages.rawValue: false,
-        Keys.accountAliases.rawValue: [String: String](),
-        Keys.lockedPeerIds.rawValue: [Int64](),
         Keys.autoSplitLongMessages.rawValue: true,
         Keys.storyArchiveEnabled.rawValue: false,
         Keys.savedMessagesTagsEnabled.rawValue: true,
@@ -683,6 +681,9 @@ public class RGSimpleSettings {
         Keys.groupNotificationSenders.rawValue: [],
         Keys.messageFilterDisabledPeerIds.rawValue: [],
         Keys.antiRevokePeerIds.rawValue: [],
+        Keys.ghostDontReadMessages.rawValue: false,
+        Keys.accountAliases.rawValue: "{}",
+        Keys.lockedPeerIds.rawValue: [String](),
         Keys.antiRevokeDisabledPeerIds.rawValue: [],
         // MARK: Ghost Mode — the app group suite, because the share/notification extensions run
         // TelegramCore too and must not leak a presence signal the main app is suppressing.
@@ -968,9 +969,25 @@ public class RGSimpleSettings {
     @UserDefault(key: Keys.ghostDontReadMessages.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)
     public var ghostDontReadMessages: Bool
 
-    /// MARK: Regram — custom account alias/note keyed by accountId string.
+    /// MARK: Regram — custom account alias/note keyed by accountId string (JSON-encoded String for UserDefault).
     @UserDefault(key: Keys.accountAliases.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)
-    public var accountAliases: [String: String]
+    public var accountAliasesRaw: String
+
+    public var accountAliases: [String: String] {
+        get {
+            guard let data = self.accountAliasesRaw.data(using: .utf8),
+                  let dict = try? JSONDecoder().decode([String: String].self, from: data) else {
+                return [:]
+            }
+            return dict
+        }
+        set {
+            if let data = try? JSONEncoder().encode(newValue),
+               let json = String(data: data, encoding: .utf8) {
+                self.accountAliasesRaw = json
+            }
+        }
+    }
 
     public func accountAlias(for accountId: Int64) -> String? {
         let value = self.accountAliases[String(accountId)]?.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -988,22 +1005,27 @@ public class RGSimpleSettings {
         self.accountAliases = updated
     }
 
-    /// MARK: Regram — Face ID / passcode locked peer IDs.
+    /// MARK: Regram — Face ID / passcode locked peer IDs ([String] for UserDefault).
     @UserDefault(key: Keys.lockedPeerIds.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)
-    public var lockedPeerIds: [Int64]
+    public var lockedPeerIdsRaw: [String]
+
+    public var lockedPeerIds: Set<Int64> {
+        get { Set(self.lockedPeerIdsRaw.compactMap { Int64($0) }) }
+        set { self.lockedPeerIdsRaw = newValue.map { String($0) } }
+    }
 
     public func isPeerLocked(_ peerId: Int64) -> Bool {
         return self.lockedPeerIds.contains(peerId)
     }
 
     public func setPeerLocked(_ locked: Bool, peerId: Int64) {
-        var updated = Set(self.lockedPeerIds)
+        var updated = self.lockedPeerIds
         if locked {
             updated.insert(peerId)
         } else {
             updated.remove(peerId)
         }
-        self.lockedPeerIds = Array(updated)
+        self.lockedPeerIds = updated
     }
 
     /// Never report an online presence. Sending a message still puts you online — that is server-side.
