@@ -383,8 +383,8 @@ func rgAccountTokenController(context: AccountContext) -> ViewController {
                         for attribute in record.attributes {
                             if case let .sortOrder(sortOrder) = attribute {
                                 maxOrder = max(maxOrder, sortOrder.order)
-                            } else if case let .backupData(existingBackup) = attribute {
-                                existingPeerIds.insert(existingBackup.data.peerId)
+                            } else if case let .backupData(existingBackup) = attribute, let existingPeerId = existingBackup.data?.peerId {
+                                existingPeerIds.insert(existingPeerId)
                             }
                         }
                     }
