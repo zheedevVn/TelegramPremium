@@ -1505,3 +1505,18 @@ Matching is case-insensitive.";
 "AccountToken.UnavailableError" = "Unable to read the current account session token.";
 "AccountToken.InvalidFileError" = "Invalid or corrupted token file. Please choose a valid TelegramPremium token JSON file.";
 "AccountToken.DuplicateError" = "This token belongs to the currently active account.";
+
+"AccountToken.AliasHeader" = "ACCOUNT LABEL / NOTE";
+"AccountToken.AliasNotice" = "Add a custom label or note to identify this account easily.";
+"AccountToken.AliasPlaceholder" = "e.g. Main Account, Clone 1...";
+"AccountToken.AliasSave" = "Save Label";
+"AccountToken.AliasSaved" = "Account label saved";
+"AccountToken.ExportAllButton" = "Export All Accounts (Batch JSON)";
+"AccountToken.BatchCount" = "Accounts in File";
+
+"Ghost.DontReadMessages" = "Don't Mark Messages as Read";
+
+"LockedChat.PerChat.Title" = "Lock Chat (Face ID / Passcode)";
+"LockedChat.OverlayTitle" = "Chat Locked";
+"LockedChat.UnlockButton" = "Unlock with Face ID";
+"LockedChat.Reason" = "Unlock this protected chat";

@@ -1213,6 +1213,10 @@ func infoItems(
             RGSimpleSettings.shared.setAntiRevokeEnabled(value, forPeer: rgFilterPeerId)
         }))
         items[.antiRevoke]!.append(PeerInfoScreenCommentItem(id: 9503, text: (RGSimpleSettings.shared.antiRevoke ? "AntiRevoke.PerChat.AllChatsNotice" : "AntiRevoke.PerChat.Notice").i18n(rgLang)))
+        // MARK: Regram — per-chat Face ID / passcode lock.
+        items[.antiRevoke]!.append(PeerInfoScreenSwitchItem(id: 9516, text: "LockedChat.PerChat.Title".i18n(rgLang), value: RGSimpleSettings.shared.isPeerLocked(rgFilterPeerId), isLocked: false, toggled: { value in
+            RGSimpleSettings.shared.setPeerLocked(value, peerId: rgFilterPeerId)
+        }))
     }
 
     var result: [(AnyHashable, [PeerInfoScreenItem])] = []

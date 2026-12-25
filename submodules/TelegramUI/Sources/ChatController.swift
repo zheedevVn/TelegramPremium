@@ -532,6 +532,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
     
     var willAppear = false
     var didAppear = false
+    private let rgLockedChatGate = RGLockedChatGate() // MARK: Regram
     // A tapped notification holds chat reads until every chat on screen at the tap has left it
     // (`AppDelegate.chatsOnScreen`, `NotificationOpenChatReadHold`). On screen: from viewDidAppear until viewWillDisappear
     // has stopped the history's reads, except while such a hold finds it covered (`historyReadsSuspendedWhileCovered`).
@@ -7837,6 +7838,10 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
     
     override public func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        // MARK: Regram — cover locked chat before animation completes.
+        if let peerId = self.chatLocation.peerId {
+            self.rgLockedChatGate.ensureOverlayIfNeeded(peerId: peerId.toInt64(), in: self.displayNode.view, lang: self.presentationInterfaceState.strings.rgLanguageCode, autoPrompt: false)
+        }
         self.forwardSideListAppearance(.willAppear, animated: animated)
 
         // The companion slides in with the chat, and out with it (hidden only once it is gone).
@@ -8014,6 +8019,10 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
 
     override public func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        // MARK: Regram — prompt Face ID / passcode unlock when chat appears.
+        if let peerId = self.chatLocation.peerId {
+            self.rgLockedChatGate.ensureOverlayIfNeeded(peerId: peerId.toInt64(), in: self.displayNode.view, lang: self.presentationInterfaceState.strings.rgLanguageCode, autoPrompt: true)
+        }
         self.forwardSideListAppearance(.didAppear, animated: animated)
         self.prewarmSideListPanel()
         // The chat's unread counters are on screen again: asked again if it was away.

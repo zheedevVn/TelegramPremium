@@ -10,7 +10,8 @@ enum RGAdDisclosure {
         "商业合作", "商業合作", "付费合作", "付費合作", "业配", "業配", "广宣", "廣宣",
         "ad", "ads", "advert", "adverts", "advertisement", "advertisements", "advertising",
         "sponsored", "sponsoredpost", "sponsored_post", "sponsoredcontent", "sponsored_content",
-        "paidpromotion", "paid_promotion", "paidpartnership", "paid_partnership", "promo", "promotion", "promoted"
+        "paidpromotion", "paid_promotion", "paidpartnership", "paid_partnership", "promo", "promotion", "promoted",
+        "qc", "quangcao", "quang_cao", "quảngcáo", "quảng_cáo", "taitro", "tai_tro", "tàitrợ", "tài_trợ", "booking", "pr"
     ]
     private static let disclosure = try! NSRegularExpression(
         pattern: "(?<![\\p{L}\\p{N}\\p{M}_/#＃])(?:#|＃)(?:" + tags.map { NSRegularExpression.escapedPattern(for: $0) }.joined(separator: "|") + ")(?![\\p{L}\\p{N}\\p{M}_])",

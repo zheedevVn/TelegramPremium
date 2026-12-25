@@ -42,6 +42,7 @@ private enum RGPrivacyToolsToggle: String {
     case hideSimilarChannels
     // MARK: Regram — ghost mode
     case ghostDontReadStories
+    case ghostDontReadMessages
     case ghostDontSendOnline
     case ghostDontSendTyping
 }
@@ -122,6 +123,7 @@ private func ghostModeToggles() -> [RGPrivacyToggle] {
     let settings = RGSimpleSettings.shared
     return [
         RGPrivacyToggle(setting: .ghostDontReadStories, localizationKey: "Ghost.DontReadStories", get: { settings.ghostDontReadStories }, set: { settings.ghostDontReadStories = $0 }),
+        RGPrivacyToggle(setting: .ghostDontReadMessages, localizationKey: "Ghost.DontReadMessages", get: { settings.ghostDontReadMessages }, set: { settings.ghostDontReadMessages = $0 }),
         RGPrivacyToggle(setting: .ghostDontSendOnline, localizationKey: "Ghost.DontSendOnline", get: { settings.ghostDontSendOnline }, set: { settings.ghostDontSendOnline = $0 }),
         RGPrivacyToggle(setting: .ghostDontSendTyping, localizationKey: "Ghost.DontSendTyping", get: { settings.ghostDontSendTyping }, set: { settings.ghostDontSendTyping = $0 }),
     ]

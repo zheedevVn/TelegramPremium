@@ -398,8 +398,11 @@ public class RGSimpleSettings {
         case localAutoReplyEnabled
         // MARK: Ghost Mode — suppress outgoing presence/activity signals
         case ghostDontReadStories
+        case ghostDontReadMessages
         case ghostDontSendOnline
         case ghostDontSendTyping
+        case accountAliases
+        case lockedPeerIds
         // MARK: Regram — insert a space between CJK and Latin/digits in outgoing text
         case panguSpacing
         case warnOnStoriesOpen
@@ -636,7 +639,7 @@ public class RGSimpleSettings {
         Keys.wideTabBar.rawValue: false,
         Keys.tabBarWidthPercent.rawValue: Int32(0),
         Keys.hideStories.rawValue: false,
-        Keys.disableAllAds.rawValue: false,
+        Keys.disableAllAds.rawValue: true,
         Keys.antiRevoke.rawValue: false,
         Keys.antiRevokeIgnoreBots.rawValue: false,
         Keys.revokedMarkerStyle.rawValue: "icon", Keys.revokedMarkerText.rawValue: "", Keys.revokedMarkerColor.rawValue: "",
@@ -646,8 +649,11 @@ public class RGSimpleSettings {
         Keys.antiScreenshotNotification.rawValue: false,
         Keys.allowSavingProtectedContent.rawValue: true,
         Keys.allowProtectedScreenshots.rawValue: true,
-        Keys.allowDownloadingStories.rawValue: false,
-        Keys.hideSimilarChannels.rawValue: false,
+        Keys.allowDownloadingStories.rawValue: true,
+        Keys.hideSimilarChannels.rawValue: true,
+        Keys.ghostDontReadMessages.rawValue: false,
+        Keys.accountAliases.rawValue: [String: String](),
+        Keys.lockedPeerIds.rawValue: [Int64](),
         Keys.autoSplitLongMessages.rawValue: true,
         Keys.storyArchiveEnabled.rawValue: false,
         Keys.savedMessagesTagsEnabled.rawValue: true,
@@ -957,6 +963,48 @@ public class RGSimpleSettings {
     /// Stop reporting story views. Sending a reaction or reply still marks the story seen server-side.
     @UserDefault(key: Keys.ghostDontReadStories.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)
     public var ghostDontReadStories: Bool
+
+    /// MARK: Regram — skip auto-marking chats as read when opening or scrolling them.
+    @UserDefault(key: Keys.ghostDontReadMessages.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)
+    public var ghostDontReadMessages: Bool
+
+    /// MARK: Regram — custom account alias/note keyed by accountId string.
+    @UserDefault(key: Keys.accountAliases.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)
+    public var accountAliases: [String: String]
+
+    public func accountAlias(for accountId: Int64) -> String? {
+        let value = self.accountAliases[String(accountId)]?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return (value?.isEmpty == false) ? value : nil
+    }
+
+    public func setAccountAlias(_ alias: String?, for accountId: Int64) {
+        var updated = self.accountAliases
+        let trimmed = alias?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if trimmed.isEmpty {
+            updated.removeValue(forKey: String(accountId))
+        } else {
+            updated[String(accountId)] = trimmed
+        }
+        self.accountAliases = updated
+    }
+
+    /// MARK: Regram — Face ID / passcode locked peer IDs.
+    @UserDefault(key: Keys.lockedPeerIds.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)
+    public var lockedPeerIds: [Int64]
+
+    public func isPeerLocked(_ peerId: Int64) -> Bool {
+        return self.lockedPeerIds.contains(peerId)
+    }
+
+    public func setPeerLocked(_ locked: Bool, peerId: Int64) {
+        var updated = Set(self.lockedPeerIds)
+        if locked {
+            updated.insert(peerId)
+        } else {
+            updated.remove(peerId)
+        }
+        self.lockedPeerIds = Array(updated)
+    }
 
     /// Never report an online presence. Sending a message still puts you online — that is server-side.
     @UserDefault(key: Keys.ghostDontSendOnline.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)

@@ -227,6 +227,7 @@ public enum RGSettingsCatalog {
         .init("antiFeatures", "hideSimilarChannels", "AntiFeatures.HideSimilarChannels", keywords: "similar channels recommended kênh tương tự"),
         .init("pro.messages", "localAutoReply", "LocalAutoReply.Title", keywords: "auto reply greeting away business tự động trả lời"),
         .init("ghostMode", "ghostDontReadStories", "Ghost.DontReadStories"),
+        .init("ghostMode", "ghostDontReadMessages", "Ghost.DontReadMessages"),
         .init("ghostMode", "ghostDontSendOnline", "Ghost.DontSendOnline"),
         .init("ghostMode", "ghostDontSendTyping", "Ghost.DontSendTyping"),
         .init("pro.messages", "summarySettings", "Summary.Title", keywords: "AI summary summarize 总结 摘要 總結"),
