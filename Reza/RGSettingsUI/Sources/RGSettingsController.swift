@@ -86,6 +86,7 @@ private enum RGBoolSetting: String {
     case startTelescopeWithRearCam
     case hideStories
     case uploadSpeedBoost
+    case backgroundUploadEnabled
     case downloadSpeedBoost
     case mediaLoadingExperiment
     case showMediaMetadata // MARK: Regram
@@ -371,6 +372,7 @@ private func RGControllerEntries(presentationData: PresentationData, callListSet
     entries.append(.toggle(id: id.count, section: .messageActions, settingName: .hideReactions, value: RGSimpleSettings.shared.hideReactions, text: i18n("Settings.HideReactions", lang), enabled: true))
     entries.append(.header(id: id.count, section: .transfer, text: "Diagnostics.Download".i18n(lang), badge: nil))
     entries.append(.toggle(id: id.count, section: .transfer, settingName: .uploadSpeedBoost, value: RGSimpleSettings.shared.uploadSpeedBoost, text: i18n("Settings.UploadsBoost", lang), enabled: true))
+    entries.append(.toggle(id: id.count, section: .transfer, settingName: .backgroundUploadEnabled, value: RGSimpleSettings.shared.backgroundUploadEnabled, text: i18n("Settings.BackgroundUpload", lang), enabled: true))
     entries.append(.toggle(id: id.count, section: .transfer, settingName: .downloadSpeedBoost, value: RGSimpleSettings.shared.downloadSpeedBoost != RGSimpleSettings.DownloadSpeedBoostValues.none.rawValue, text: i18n("Settings.DownloadsBoost", lang), enabled: true))
     entries.append(.notice(id: id.count, section: .transfer, text: i18n("Settings.DownloadsBoost.Notice", lang)))
     entries.append(.toggle(id: id.count, section: .media, settingName: .mediaLoadingExperiment, value: RGSimpleSettings.shared.mediaLoadingExperiment, text: i18n("Settings.MediaLoadingExperiment", lang), enabled: true))
@@ -545,6 +547,8 @@ public func rgSettingsController(context: AccountContext, page: RGSettingsPage =
             }).start(completed: { Queue.mainQueue().async { askForRestart?() } })
         case .uploadSpeedBoost:
             RGSimpleSettings.shared.uploadSpeedBoost = value
+        case .backgroundUploadEnabled:
+            RGSimpleSettings.shared.backgroundUploadEnabled = value
         case .mediaLoadingExperiment:
             RGSimpleSettings.shared.mediaLoadingExperiment = value
         case .showMediaMetadata:

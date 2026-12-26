@@ -1351,3 +1351,4 @@
 "LockedChat.UnlockButton" = "Mở khóa bằng Face ID";
 "LockedChat.Reason" = "Mở khóa đoạn chat riêng tư";
 
+"Settings.BackgroundUpload" = "Tải lên chạy ngầm (Khi thoát app)";

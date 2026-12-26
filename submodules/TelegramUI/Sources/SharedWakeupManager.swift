@@ -1,6 +1,7 @@
 import Foundation
 import BackgroundTasks
 import AVFAudio
+import RGSimpleSettings // MARK: Regram
 import UIKit
 import SwiftSignalKit
 import TelegramCore
@@ -91,6 +92,41 @@ public final class SharedWakeupManager {
     private var managedPausedInBackgroundPlayer: Disposable?
     private var keepIdleDisposable: Disposable?
     private var silenceAudioRenderer: MediaPlayerAudioRenderer?
+    private var rgSilenceAudioPlayer: AVAudioPlayer? // MARK: Regram
+
+    private static func makeSilentWavData() -> Data {
+        let sampleRate: UInt32 = 8000
+        let numChannels: UInt16 = 1
+        let bitsPerSample: UInt16 = 16
+        let numSamples: UInt32 = 4000
+        let dataSize: UInt32 = numSamples * UInt32(numChannels) * UInt32(bitsPerSample / 8)
+        let chunkSize: UInt32 = 36 + dataSize
+        var data = Data()
+        data.append(contentsOf: [0x52, 0x49, 0x46, 0x46]) // "RIFF"
+        var leChunkSize = chunkSize.littleEndian
+        data.append(Data(bytes: &leChunkSize, count: 4))
+        data.append(contentsOf: [0x57, 0x41, 0x56, 0x45]) // "WAVE"
+        data.append(contentsOf: [0x66, 0x6D, 0x74, 0x20]) // "fmt "
+        var leSubchunk1: UInt32 = UInt32(16).littleEndian
+        data.append(Data(bytes: &leSubchunk1, count: 4))
+        var leAudioFormat: UInt16 = UInt16(1).littleEndian
+        data.append(Data(bytes: &leAudioFormat, count: 2))
+        var leNumChannels = numChannels.littleEndian
+        data.append(Data(bytes: &leNumChannels, count: 2))
+        var leSampleRate = sampleRate.littleEndian
+        data.append(Data(bytes: &leSampleRate, count: 4))
+        var leByteRate = (sampleRate * UInt32(numChannels) * UInt32(bitsPerSample / 8)).littleEndian
+        data.append(Data(bytes: &leByteRate, count: 4))
+        var leBlockAlign = (numChannels * (bitsPerSample / 8)).littleEndian
+        data.append(Data(bytes: &leBlockAlign, count: 2))
+        var leBitsPerSample = bitsPerSample.littleEndian
+        data.append(Data(bytes: &leBitsPerSample, count: 2))
+        data.append(contentsOf: [0x64, 0x61, 0x74, 0x61]) // "data"
+        var leDataSize = dataSize.littleEndian
+        data.append(Data(bytes: &leDataSize, count: 4))
+        data.append(Data(count: Int(dataSize)))
+        return data
+    }
     
     private var accountsAndTasks: [(Account, Bool, AccountTasks)] = []
     
@@ -320,6 +356,7 @@ public final class SharedWakeupManager {
             }
             strongSelf.pendingMediaUploadsByKey = pendingMediaUploadsByKey
             strongSelf.updateBackgroundProcessingTaskStateFromPendingMediaUploads()
+            strongSelf.checkTasks() // MARK: Regram
         })
         
         self.pendingStoryUploadsDisposable = (activeAccounts
@@ -1114,6 +1151,29 @@ public final class SharedWakeupManager {
             }
         }
         
+        // MARK: Regram — keep uploading files/videos in background using silent .playback + .mixWithOthers session.
+        let hasPendingUploads = pendingMessageCount != 0 || !self.pendingMediaUploadsByKey.isEmpty || !self.pendingStoryUploadsByKey.isEmpty
+        if RGSimpleSettings.shared.backgroundUploadEnabled && !self.inForeground && hasPendingUploads && !self.hasActiveAudioSession {
+            if self.rgSilenceAudioPlayer == nil {
+                let session = AVAudioSession.sharedInstance()
+                let _ = try? session.setCategory(.playback, options: [.mixWithOthers])
+                let _ = try? session.setActive(true)
+                if let player = try? AVAudioPlayer(data: SharedWakeupManager.makeSilentWavData()) {
+                    player.numberOfLoops = -1
+                    player.volume = 0.0
+                    player.prepareToPlay()
+                    player.play()
+                    self.rgSilenceAudioPlayer = player
+                }
+            }
+        } else if let player = self.rgSilenceAudioPlayer {
+            self.rgSilenceAudioPlayer = nil
+            player.stop()
+            if !self.hasActiveAudioSession {
+                let _ = try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            }
+        }
+
         self.updateAccounts(hasTasks: hasTasksForBackgroundExtension, endTaskAfterTransactionsComplete: endTaskAfterTransactionsComplete)
         
         /*if !self.inForeground && pendingMessageCount != 0 && !self.hasActiveAudioSession {
@@ -1152,18 +1212,18 @@ public final class SharedWakeupManager {
     private func updateAccounts(hasTasks: Bool, endTaskAfterTransactionsComplete: UIBackgroundTaskIdentifier?) {
         let hasBackgroundLocationTask = self.accountsAndTasks.contains(where: { $0.2.backgroundLocation })
         
-        if self.inForeground || self.hasActiveAudioSession || self.isInBackgroundExtension || self.backgroundProcessingTaskId != nil || self.backgroundStoryProcessingTaskId != nil || hasBackgroundLocationTask || (hasTasks && self.currentExternalCompletion != nil) || self.activeExplicitExtensionTimer != nil || self.silenceAudioRenderer != nil {
+        if self.inForeground || self.hasActiveAudioSession || self.isInBackgroundExtension || self.backgroundProcessingTaskId != nil || self.backgroundStoryProcessingTaskId != nil || hasBackgroundLocationTask || (hasTasks && self.currentExternalCompletion != nil) || self.activeExplicitExtensionTimer != nil || self.silenceAudioRenderer != nil || self.rgSilenceAudioPlayer != nil {
             Logger.shared.log("Wakeup", "enableBeginTransactions: true (active)")
             
             for (account, primary, tasks) in self.accountsAndTasks {
                 account.postbox.setCanBeginTransactions(true)
                 
-                if (self.inForeground && primary) || !tasks.isEmpty || (self.activeExplicitExtensionTimer != nil && primary) {
+                if (self.inForeground && primary) || !tasks.isEmpty || (self.activeExplicitExtensionTimer != nil && primary) || (self.rgSilenceAudioPlayer != nil && primary) {
                     account.shouldBeServiceTaskMaster.set(.single(.always))
                 } else {
                     account.shouldBeServiceTaskMaster.set(.single(.never))
                 }
-                account.shouldExplicitelyKeepWorkerConnections.set(.single(tasks.backgroundAudio || tasks.backgroundLocation || tasks.importantTasks.pendingStoryCount != 0 || tasks.importantTasks.pendingMessageCount != 0))
+                account.shouldExplicitelyKeepWorkerConnections.set(.single(tasks.backgroundAudio || tasks.backgroundLocation || tasks.importantTasks.pendingStoryCount != 0 || tasks.importantTasks.pendingMessageCount != 0 || self.rgSilenceAudioPlayer != nil))
                 account.shouldKeepOnlinePresence.set(.single(primary && self.inForeground))
                 account.applicationInForeground.set(.single(self.inForeground))
                 account.shouldKeepBackgroundDownloadConnections.set(.single(tasks.backgroundDownloads))

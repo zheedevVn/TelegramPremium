@@ -403,6 +403,7 @@ public class RGSimpleSettings {
         case ghostDontSendTyping
         case accountAliases
         case lockedPeerIds
+        case backgroundUploadEnabled
         // MARK: Regram — insert a space between CJK and Latin/digits in outgoing text
         case panguSpacing
         case warnOnStoriesOpen
@@ -684,6 +685,7 @@ public class RGSimpleSettings {
         Keys.ghostDontReadMessages.rawValue: false,
         Keys.accountAliases.rawValue: "{}",
         Keys.lockedPeerIds.rawValue: [String](),
+        Keys.backgroundUploadEnabled.rawValue: true,
         Keys.antiRevokeDisabledPeerIds.rawValue: [],
         // MARK: Ghost Mode — the app group suite, because the share/notification extensions run
         // TelegramCore too and must not leak a presence signal the main app is suppressing.
@@ -1027,6 +1029,10 @@ public class RGSimpleSettings {
         }
         self.lockedPeerIds = updated
     }
+
+    /// MARK: Regram — keep app alive in background while uploading files/videos.
+    @UserDefault(key: Keys.backgroundUploadEnabled.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)
+    public var backgroundUploadEnabled: Bool
 
     /// Never report an online presence. Sending a message still puts you online — that is server-side.
     @UserDefault(key: Keys.ghostDontSendOnline.rawValue, userDefaults: APP_GROUP_USER_DEFAULTS ?? .standard, isShared: true)

@@ -1520,3 +1520,4 @@ Matching is case-insensitive.";
 "LockedChat.OverlayTitle" = "Chat Locked";
 "LockedChat.UnlockButton" = "Unlock with Face ID";
 "LockedChat.Reason" = "Unlock this protected chat";
+"Settings.BackgroundUpload" = "Background Upload (Keep Uploading)";
