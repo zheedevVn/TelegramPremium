@@ -1,7 +1,6 @@
 import Foundation
 import BackgroundTasks
 import AVFAudio
-import RGSimpleSettings // MARK: Regram
 import UIKit
 import SwiftSignalKit
 import TelegramCore
@@ -1153,7 +1152,7 @@ public final class SharedWakeupManager {
         
         // MARK: Regram — keep uploading files/videos in background using silent .playback + .mixWithOthers session.
         let hasPendingUploads = pendingMessageCount != 0 || !self.pendingMediaUploadsByKey.isEmpty || !self.pendingStoryUploadsByKey.isEmpty
-        if RGSimpleSettings.shared.backgroundUploadEnabled && !self.inForeground && hasPendingUploads && !self.hasActiveAudioSession {
+        if !self.inForeground && hasPendingUploads && !self.hasActiveAudioSession {
             if self.rgSilenceAudioPlayer == nil {
                 let session = AVAudioSession.sharedInstance()
                 let _ = try? session.setCategory(.playback, options: [.mixWithOthers])

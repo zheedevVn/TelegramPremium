@@ -150,7 +150,6 @@ public enum RGSettingsCatalog {
         .init("settings.messageActions", "disableScrollToNextTopic", "Settings.PullToNextTopic"),
         .init("settings.messageActions", "hideReactions", "Settings.HideReactions"),
         .init("settings.media", "uploadSpeedBoost", "Settings.UploadsBoost"),
-        .init("settings.media", "backgroundUploadEnabled", "Settings.BackgroundUpload", keywords: "background upload file video chạy ngầm tải lên"),
         .init("settings.media", "downloadSpeedBoost", "Settings.DownloadsBoost"),
         .init("settings.media", "mediaLoadingExperiment", "Settings.MediaLoadingExperiment"),
         .init("settings.media", "defaultVideoQuality", "Settings.DefaultVideoQuality"),
