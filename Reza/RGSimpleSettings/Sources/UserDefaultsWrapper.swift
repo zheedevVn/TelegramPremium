@@ -92,7 +92,7 @@ public class UserDefault<T>: RGPreferenceCache /*where T: AllowedUserDefaultType
         case is Bool.Type:
             return (_userDefaults.bool(forKey: key) as! T)
         case is String.Type:
-            return (_userDefaults.string(forKey: key) as! T)
+            return ((_userDefaults.string(forKey: key) ?? "") as! T)
         case is Int64.Type:
             return (Int64(exactly: _userDefaults.integer(forKey: key)) as! T)
         case is Int32.Type:
@@ -104,13 +104,13 @@ public class UserDefault<T>: RGPreferenceCache /*where T: AllowedUserDefaultType
         case is Float.Type:
             return (_userDefaults.float(forKey: key) as! T)
         case is Data.Type:
-            return (_userDefaults.data(forKey: key) as! T)
+            return ((_userDefaults.data(forKey: key) ?? Data()) as! T)
         case is URL.Type:
             return (_userDefaults.url(forKey: key) as! T)
         case is Array<String>.Type:
-            return (_userDefaults.stringArray(forKey: key) as! T)
+            return ((_userDefaults.stringArray(forKey: key) ?? []) as! T)
         case is Array<Any>.Type:
-            return (_userDefaults.array(forKey: key) as! T)
+            return ((_userDefaults.array(forKey: key) ?? []) as! T)
         default:
             fatalError("Unsupported UserDefault type \(T.self)")
             // cachedValue = (_userDefaults.object(forKey: key) as! T)

@@ -4951,7 +4951,8 @@ extension ChatControllerImpl {
         var lastEventTimestamp: Double = 0.0
         self.networkSpeedEventsDisposable = (self.context.account.network.networkSpeedLimitedEvents
         |> deliverOnMainQueue).start(next: { [weak self] event in
-            guard let self else {
+            // MARK: Regram — Local Premium: hide Premium speed-limit upsell toast.
+            guard let self, !(RGSimpleSettings.shared.uploadSpeedBoost || RGSimpleSettings.shared.disableAllAds) else {
                 return
             }
             
